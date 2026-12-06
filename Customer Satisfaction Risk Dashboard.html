@@ -6,66 +6,38 @@
   <title>Customer Satisfaction Risk Dashboard</title>
   <style>
     :root {
-      color-scheme: light dark;
-      --canvas: #f6f3ed;
-      --surface: #fffdf8;
-      --inset: #f4efe6;
-      --line: #e0d9cd;
-      --ink: #252d27;
-      --muted: #596358;
-      --accent: #1c6554;
-      --accent-soft: #e4f0e9;
-      --revenue: #156f69;
-      --revenue-tint: #e5f3ed;
-      --risk: #a34832;
-      --risk-muted: #b56d52;
-      --risk-tint: #f9eae2;
-      --risk-heat: var(--risk);
-      --reference: #6e6356;
-      --model: #70457e;
-      --model-muted: #9471a0;
-      --model-tint: #f2e9f3;
-      --outreach: #526b31;
-      --outreach-tint: #e9efdf;
-      --random: #986a31;
-      --nav: #203a30;
-      --nav-muted: #c3d1c5;
-      --nav-active: #a7d7bc;
-      --nav-model: #e0bce8;
-      --nav-planner: #d9dfaa;
+      color-scheme: light;
+      --sunrise-navy: #203a49;
+      --sunrise-orange: #ff7f2a;
+      --sunrise-yellow: #fac743;
+      --sunrise-sage: #a0be80;
+      --sunrise-teal: #5f9988;
+      --canvas: #ffffff;
+      --surface: #ffffff;
+      --inset: #f5f8f7;
+      --line: #dce5e3;
+      --ink: var(--sunrise-navy);
+      --muted: #4d6269;
+      --accent: #296555;
+      --accent-soft: #eaf4f0;
+      --revenue: #327368;
+      --revenue-tint: color-mix(in srgb, var(--sunrise-teal) 13%, var(--surface));
+      --risk: #a64216;
+      --risk-muted: #c5632a;
+      --risk-tint: color-mix(in srgb, var(--sunrise-orange) 12%, var(--surface));
+      --reference: #425960;
+      --model: #755512;
+      --model-muted: #a6761c;
+      --model-tint: color-mix(in srgb, var(--sunrise-yellow) 25%, var(--surface));
+      --outreach: #46633e;
+      --outreach-tint: color-mix(in srgb, var(--sunrise-sage) 25%, var(--surface));
+      --random: #976a1b;
       --gutter: clamp(16px, 3vw, 44px);
       --radius: 12px;
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --canvas: #171e1a;
-        --surface: #222923;
-        --inset: #2a322b;
-        --line: #414a40;
-        --ink: #f1efe5;
-        --muted: #b9c3b6;
-        --accent: #9dd6bd;
-        --accent-soft: #304438;
-        --revenue: #81cbbb;
-        --revenue-tint: #263e37;
-        --risk: #efac92;
-        --risk-muted: #ca8b72;
-        --risk-tint: #402d27;
-        --risk-heat: #9e5f4d;
-        --reference: #e9dbc8;
-        --model: #d8afe7;
-        --model-muted: #b48bc5;
-        --model-tint: #382d40;
-        --outreach: #c4d79f;
-        --outreach-tint: #363e2b;
-        --random: #d7aa6b;
-        --nav: #14291f;
-      }
-    }
-
     *, *::before, *::after { box-sizing: border-box; }
-    html { scrollbar-gutter: stable; }
+    html { background: var(--canvas); scrollbar-gutter: stable; }
     [hidden] { display: none !important; }
     body {
       margin: 0;
@@ -111,8 +83,8 @@
       position: sticky;
       z-index: 3;
       top: 0;
-      background: var(--nav);
-      color: #ffffff;
+      background: var(--surface);
+      color: var(--ink);
       box-shadow: 0 1px 0 var(--line);
     }
     .topbar-inner { display: flex; align-items: stretch; gap: clamp(24px, 4vw, 64px); }
@@ -126,31 +98,32 @@
       gap: 3px;
       padding-bottom: 8px;
       border-radius: 7px;
-      background: #ffffff1c;
+      background: var(--sunrise-navy);
     }
-    .brand-mark span { width: 3px; height: 7px; border-radius: 1px; background: var(--nav-active); }
-    .brand-mark span:nth-child(2) { height: 11px; background: #f1b499; }
-    .brand-mark span:nth-child(3) { height: 15px; background: var(--nav-model); }
+    .brand-mark span { width: 3px; height: 7px; border-radius: 1px; background: var(--sunrise-orange); }
+    .brand-mark span:nth-child(2) { height: 11px; background: var(--sunrise-yellow); }
+    .brand-mark span:nth-child(3) { height: 15px; background: var(--sunrise-sage); }
     .tabs { display: flex; align-items: stretch; gap: 4px; }
     .tab {
+      --tab-accent: var(--revenue);
       min-height: 64px;
       border: 0;
       border-block-end: 2px solid transparent;
       padding: 0 13px;
       background: transparent;
-      color: var(--nav-muted);
+      color: var(--muted);
       font-size: .875rem;
       font-weight: 600;
       white-space: nowrap;
       transition: color .16s ease, background-color .16s ease;
     }
-    .tab:hover { background: #ffffff0d; color: #ffffff; }
-    #model-tab { --nav-active: var(--nav-model); }
-    #planner-tab { --nav-active: var(--nav-planner); }
-    .tab[aria-selected="true"] { border-block-end-color: var(--nav-active); color: #ffffff; }
-    .tab:focus-visible { outline-color: var(--nav-active); outline-offset: -5px; }
-    .dataset { align-self: center; margin-inline-start: auto; color: var(--nav-muted); font-size: .75rem; }
-    .dataset strong { display: block; color: #ffffff; font-size: .8125rem; font-weight: 600; }
+    .tab:hover { background: var(--inset); color: var(--ink); }
+    #model-tab { --tab-accent: var(--model); }
+    #planner-tab { --tab-accent: var(--outreach); }
+    .tab[aria-selected="true"] { border-block-end-color: var(--tab-accent); color: var(--tab-accent); }
+    .tab:focus-visible { outline-color: var(--tab-accent); outline-offset: -5px; }
+    .dataset { align-self: center; margin-inline-start: auto; color: var(--muted); font-size: .75rem; }
+    .dataset strong { display: block; color: var(--ink); font-size: .8125rem; font-weight: 600; }
     main { padding-block: clamp(22px, 3vw, 38px) 42px; scroll-margin-top: 116px; }
     .view { animation: view-enter .19s ease-out both; }
     @keyframes view-enter {
@@ -233,6 +206,7 @@
     }
     .scope p { color: var(--muted); font-size: .8125rem; }
     .metrics {
+      --metric-accent: var(--sunrise-orange);
       --metric-tone: var(--risk);
       --metric-tint: var(--risk-tint);
       display: grid;
@@ -241,8 +215,12 @@
     .metric { min-width: 0; padding: 15px clamp(10px, 1.5vw, 21px); }
     .metric + .metric { border-inline-start: 1px solid var(--line); }
     .metric:first-child { border-radius: calc(var(--radius) - 1px) 0 0 calc(var(--radius) - 1px); }
-    .metric--primary { background: var(--metric-tint); }
-    .metric--revenue { --metric-tone: var(--revenue); --metric-tint: var(--revenue-tint); }
+    .metric--primary { background: var(--metric-tint); box-shadow: inset 0 3px var(--metric-accent); }
+    .metric--revenue {
+      --metric-accent: var(--sunrise-teal);
+      --metric-tone: var(--revenue);
+      --metric-tint: var(--revenue-tint);
+    }
     .metric dt { color: var(--muted); font-size: .8125rem; font-weight: 650; }
     .metric dd {
       margin-top: 3px;
@@ -320,8 +298,8 @@
       left: 50%;
       padding: 7px 10px;
       border-radius: 6px;
-      background: var(--nav);
-      color: #ffffff;
+      background: var(--sunrise-navy);
+      color: var(--surface);
       font-size: .75rem;
       line-height: 1.35;
       text-align: left;
@@ -407,7 +385,7 @@
     .heatmap th[scope="col"], .heatmap td { text-align: center; }
     .heatmap td {
       border-radius: 4px;
-      background: color-mix(in srgb, var(--risk-heat) var(--heat, 0%), var(--risk-tint));
+      background: color-mix(in srgb, var(--sunrise-orange) var(--heat, 0%), var(--risk-tint));
       font-weight: 650;
     }
     .heatmap td.no-data { background: var(--inset); color: var(--muted); }
@@ -416,6 +394,7 @@
     .empty button { margin-top: 14px; }
     .view-stack { display: grid; gap: 20px; }
     .model-summary {
+      --metric-accent: var(--sunrise-yellow);
       --metric-tone: var(--model);
       --metric-tint: var(--model-tint);
       grid-template-columns: 1.8fr repeat(3, 1fr);
@@ -427,6 +406,7 @@
     .model-table th, .model-table td { padding: 12px 15px; }
     .model-table tbody th { white-space: nowrap; }
     .model-table .selected-model { background: var(--model-tint); }
+    .selected-model th { box-shadow: inset 3px 0 var(--sunrise-yellow); }
     .selected-model > * { color: var(--model); font-weight: 700; }
     .table-hint { display: none; margin-bottom: 7px; color: var(--muted); font-size: .75rem; }
     .features { --bar-label: 128px; }
@@ -467,7 +447,14 @@
       }
     }
     .slider-scale { display: flex; justify-content: space-between; color: var(--muted); font-size: .75rem; }
-    .projection-highlight { display: grid; gap: 3px; }
+    .projection-highlight {
+      display: grid;
+      gap: 3px;
+      padding: 10px 14px;
+      border-inline-start: 3px solid var(--sunrise-sage);
+      border-radius: 6px;
+      background: var(--outreach-tint);
+    }
     .projection-highlight dt { color: var(--muted); font-weight: 650; }
     .projection-highlight dd { color: var(--outreach); font-size: clamp(2.3rem, 4vw, 3.7rem); font-weight: 750; line-height: 1; letter-spacing: -.05em; }
     .projection-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block: 1px solid var(--line); }
